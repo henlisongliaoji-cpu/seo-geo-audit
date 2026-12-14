@@ -12,10 +12,10 @@ Run the `seo-geo-audit` command line tool on the site, then turn its findings in
 Pick the first command that works:
 
 ```bash
-uvx seo-geo-audit <url> -f json -q
-pipx run seo-geo-audit <url> -f json -q
+seo-geo-audit <url> -f json -q                                   # if already installed
 uvx --from git+https://github.com/henlisongliaoji-cpu/seo-geo-audit seo-geo-audit <url> -f json -q
-python -m seo_geo_audit <url> -f json -q   # if installed with pip
+pipx run --spec git+https://github.com/henlisongliaoji-cpu/seo-geo-audit seo-geo-audit <url> -f json -q
+python -m seo_geo_audit <url> -f json -q                         # if installed with pip
 ```
 
 - Add `--lang zh` when the user writes in Chinese; issue titles and fixes in the JSON will then be in Chinese.

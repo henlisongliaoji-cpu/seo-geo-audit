@@ -6,7 +6,8 @@ Built for B2B and export websites, where one good inquiry is worth more than a t
 [中文说明](README.zh-CN.md)
 
 ```bash
-uvx seo-geo-audit https://your-site.com
+pipx install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
+seo-geo-audit https://your-site.com
 ```
 
 ```
@@ -59,16 +60,21 @@ Every issue comes with a severity (critical → info), the affected pages and a 
 
 ## Install
 
+Installed straight from GitHub (it is not on PyPI).
+
 ```bash
-# run without installing (recommended)
-uvx seo-geo-audit https://example.com
+# install once, then use the short command (recommended)
+pipx install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
+seo-geo-audit https://example.com
 
-# or install
-pipx install seo-geo-audit
-pip install seo-geo-audit
+# or with pip
+pip install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
 
-# latest from GitHub
+# or run without installing (needs uv: https://docs.astral.sh/uv/)
 uvx --from git+https://github.com/henlisongliaoji-cpu/seo-geo-audit seo-geo-audit https://example.com
+
+# update to the latest version
+pipx upgrade seo-geo-audit
 ```
 
 ## Usage
@@ -97,7 +103,9 @@ seo-geo-audit example.com --fail-under 80         # exit code 1 if the score is 
 
 ```yaml
 - name: SEO + GEO audit
-  run: uvx seo-geo-audit https://staging.example.com --fail-under 80 -f md -o audit.md
+  run: |
+    pip install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
+    seo-geo-audit https://staging.example.com --fail-under 80 -f md -o audit.md
 ```
 
 ### With Claude Code, Codex and other agents

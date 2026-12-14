@@ -6,7 +6,8 @@
 [English](README.md)
 
 ```bash
-uvx seo-geo-audit https://你的网站.com --lang zh
+pipx install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
+seo-geo-audit https://你的网站.com --lang zh
 ```
 
 示例报告：[中文](examples/henli-machine.com.zh.md) · [English](examples/henli-machine.com.en.md)
@@ -41,15 +42,21 @@ uvx seo-geo-audit https://你的网站.com --lang zh
 
 ## 安装和使用
 
+直接从 GitHub 安装（没有发布到 PyPI）。
+
 ```bash
-# 不用安装，直接运行（推荐，需要先装 uv）
-uvx seo-geo-audit https://example.com --lang zh
+# 安装一次，以后用短命令（推荐）
+pipx install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
+seo-geo-audit https://example.com --lang zh
 
-# 或者安装
-pipx install seo-geo-audit
+# 或者用 pip 安装
+pip install git+https://github.com/henlisongliaoji-cpu/seo-geo-audit
 
-# 用 GitHub 上的最新版
-uvx --from git+https://github.com/henlisongliaoji-cpu/seo-geo-audit seo-geo-audit https://example.com
+# 不安装直接运行（需要先装 uv：https://docs.astral.sh/uv/）
+uvx --from git+https://github.com/henlisongliaoji-cpu/seo-geo-audit seo-geo-audit https://example.com --lang zh
+
+# 更新到最新版
+pipx upgrade seo-geo-audit
 ```
 
 ```bash
